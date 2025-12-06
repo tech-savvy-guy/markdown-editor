@@ -20,6 +20,26 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Markdown Editor | Soham Datta",
   description: "A minimal Markdown editor with real-time preview",
+  openGraph: {
+    title: "Markdown Editor | Soham Datta",
+    description: "A minimal Markdown editor with real-time preview",
+    url: "https://markdown-editor.sohamdatta.com",
+    type: "website",
+    images: [
+      {
+        url: "/markdown-editor-preview.png",
+        width: 1200,
+        height: 630,
+        alt: "Markdown Editor preview",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Markdown Editor | Soham Datta",
+    description: "A minimal Markdown editor with real-time preview",
+    images: ["/markdown-editor-preview.png"],
+  },
 }
 
 export default function RootLayout({

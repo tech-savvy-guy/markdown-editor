@@ -10,7 +10,7 @@ from .pandoc import convert_markdown, PandocError
 settings = get_settings()
 
 app = FastAPI(
-    title="Markdown Converter Service",
+    title="Markdown Converter API",
     version="1.0.0",
     docs_url="/docs",
     redoc_url="/redoc",
@@ -25,6 +25,20 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+@app.get("/")
+async def index():
+    """
+    Root endpoint providing information about the API.
+    """
+    return {
+        "version": "1.0.0",
+        "author": "Soham Datta",
+        "service": "Markdown Converter API",
+        "website": "https://sohamdatta.com",
+        "supported_formats": ["md", "docx", "pdf"],
+    }
 
 
 @app.get("/health")

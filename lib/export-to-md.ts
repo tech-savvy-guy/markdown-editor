@@ -1,5 +1,5 @@
 const getConverterServiceUrl = (): string => {
-  return process.env.NEXT_PUBLIC_CONVERTER_SERVICE_URL || "http://localhost:8000"
+  return process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000"
 }
 
 const downloadBlob = (blob: Blob, filename: string) => {

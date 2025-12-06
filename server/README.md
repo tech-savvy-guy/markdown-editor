@@ -1,25 +1,45 @@
-# Markdown to Word / PDF Conversion API | Microservice
+# Markdown Converter API
 
-FastAPI-based microservice that uses Pandoc to convert Markdown to:
+A FastAPI microservice for converting Markdown to various formats using Pandoc.
 
-- `.md`
-- `.docx`
-- `.pdf` (via LaTeX)
+## Features
 
-Designed to be used by a frontend (e.g. Next.js on Vercel).
+- Convert Markdown to MD, DOCX, or PDF
+- RESTful API with automatic documentation
+- CORS support for frontend integration
+
+## Requirements
+
+- Python 3.13+
+- Pandoc
+- LaTeX (for PDF conversion)
+
+## Installation
+
+```bash
+pip install -r requirements.txt
+```
+
+## Running
+
+```bash
+uvicorn app.main:app --reload
+```
 
 ## Endpoints
 
-### `GET /health`
+- `GET /` - API information
+- `GET /health` - Health check
+- `POST /convert` - Convert markdown to specified format
 
-Simple health check.
+## Usage
 
-### `POST /convert`
+```bash
+curl -X POST http://localhost:8000/convert \
+  -H "Content-Type: application/json" \
+  -d '{"markdown": "# Hello\nThis is markdown.", "format": "pdf"}'
+```
 
-**Request body (JSON):**
+## Configuration
 
-```json
-{
-  "markdown": "# Hello\nThis is *markdown*.",
-  "format": "pdf"
-}
+Set `CORS_ORIGINS` environment variable to restrict CORS origins (comma-separated)
